@@ -58,6 +58,7 @@ h1, h2, h3, p { margin: 0; font-size: inherit; font-weight: inherit; line-height
 }
 .nav-brand { font-weight: 700; }
 .nav-col a { display: block; }
+.nav-col a.is-active { font-weight: 700; }                 /* section courante en gras */
 .nav-right { text-align: right; }
 
 /* ---------- ACCUEIL : grille d'images de couverture ---------- */
@@ -136,6 +137,11 @@ h1, h2, h3, p { margin: 0; font-size: inherit; font-weight: inherit; line-height
   display: grid; grid-template-columns: var(--wl-split); gap: 0 48px; align-items: start;
   padding-top: 24px;
 }
+.about-cv { margin: 0; min-width: 0; }
+.about-cv a { display: block; }
+.about-cv img { width: 100%; height: auto; border: 1px solid #ececec; background: #fff; }
+.about-cv a:hover img { opacity: .92; }
+.about-wrap .wl-info .wl-next { margin-top: 24px; }
 .about-text { max-width: 52ch; }
 .about-text p + p { margin-top: 1em; }
 .about-list { list-style: none; margin: 24px 0 0; padding: 0; }
@@ -164,7 +170,9 @@ h1, h2, h3, p { margin: 0; font-size: inherit; font-weight: inherit; line-height
   .wl-images { order: 1; }
   .wl-thumbs, .wl-num { display: none; }
   .wl-close { text-align: left; }
-  .about-wrap { grid-template-columns: 1fr; gap: 24px; }
+  .about-wrap { display: flex; flex-direction: column; gap: 24px; }   /* mobile : texte d'abord, CV ensuite */
+  .about-wrap .wl-info { order: 0; }
+  .about-cv { order: 1; }
   .footer { padding-top: 64px; }
   .footer-grid { flex-direction: column; }
 }

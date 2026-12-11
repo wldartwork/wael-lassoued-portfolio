@@ -1,12 +1,27 @@
 ---
 import { site } from '../site';
+
+/* Section courante : "Work" couvre l'accueil et les pages projets, "About" la page à propos. */
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' || path.startsWith('/work/') : path === href || path.startsWith(href);
 ---
 
 <header class="nav">
   <nav class="nav-grid" aria-label="Navigation principale">
     <a class="nav-brand" href="/">Portfolio</a>
     <div class="nav-col">
-      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[{ 'is-active': isActive(item.href) }]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
     </div>
     <div class="nav-col">
       <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
